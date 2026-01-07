@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Minat Bakat Jurusan SMA/SMK - 50 Soal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #4a6fa5 0%, #3a5a8c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .info-box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        
+        .intro {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+        }
+        
+        .intro p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .progress-container {
+            padding: 20px 30px;
+            background: white;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #4a6fa5;
+        }
+        
+        .progress-bar {
+            height: 15px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        #progressFill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a6fa5, #667eea);
+            width: 2%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .quiz-area {
+            padding: 30px;
+        }
+        
+        .question-box {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 2px solid #e9ecef;
+            transition: transform 0.3s;
+        }
+        
+        .question-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #4a6fa5;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background: #d6e4ff;
+            border-color: #4a6fa5;
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+        }
+        
+        .option-letter {
+            background: #4a6fa5;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+        
+        .option.selected .option-letter {
+            background: #667eea;
+            transform: scale(1.1);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 2px solid #e9ecef;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #4a6fa5 0%, #667eea 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(74, 111, 165, 0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(74, 111, 165, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        #prevBtn {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+        
+        #prevBtn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+        }
+        
+        .result-area {
+            padding: 30px;
+            display: none;
+        }
+        
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #4a6fa5;
+        }
+        
+        .result-title {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .score-summary {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .score-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .score-category {
+            color: #4a6fa5;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .score-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .result-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (min-width: 768px) {
+            .result-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .top-result, .other-results {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .result-box-title {
+            color: #4a6fa5;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .jurusan-list {
+            list-style: none;
+        }
+        
+        .jurusan-item {
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #4a6fa5;
+            transition: all 0.3s;
+        }
+        
+        .jurusan-item:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+        
+        .jurusan-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .jurusan-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .action-btn {
+            min-width: 180px;
+            justify-content: center;
+        }
+        
+        #restartBtn {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+        }
+        
+        #printBtn {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+        }
+        
+        #saveBtn {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 15px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #4a6fa5;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="emoji">🎓</span> Tes Minat Bakat Jurusan</h1>
+            <p class="subtitle">Temukan Jurusan SMA/SMK yang Tepat untuk Masa Depanmu</p>
+            <div class="info-box">
+                <span class="emoji">📝</span> 50 Pertanyaan | <span class="emoji">⏱️</span> 15-20 Menit
+            </div>
+        </header>
+        
+        <div class="intro">
+            <p>Jawab semua pertanyaan dengan <strong>jujur</strong> sesuai dengan diri Anda yang sebenarnya.</p>
+            <p>Hasil tes ini akan memberikan rekomendasi jurusan yang paling sesuai dengan <strong>minat, bakat, dan kepribadian</strong> Anda.</p>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-text">
+                <span id="questionNum">Memuat pertanyaan...</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div class="quiz-area" id="quizArea">
+            <div class="loading">
+                <p>Memuat kuis...</p>
+            </div>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prevBtn" disabled>
+                <span class="emoji">◀</span> Sebelumnya
+            </button>
+            <button id="nextBtn">
+                Selanjutnya <span class="emoji">▶</span>
+            </button>
+        </div>
+        
+        <div class="result-area" id="resultArea">
+            <div class="result-header">
+                <h2 class="result-title"><span class="emoji">🏆</span> Hasil Tes Minat Bakat</h2>
+                <p>Berikut adalah rekomendasi jurusan berdasarkan jawaban Anda</p>
+            </div>
+            
+            <div class="score-summary" id="scoreSummary">
+                <!-- Skor akan dimuat di sini -->
+            </div>
+            
+            <div class="result-content">
+                <div class="top-result">
+                    <h3 class="result-box-title"><span class="emoji">👑</span> Jurusan Terbaik untuk Anda</h3>
+                    <div id="topResult"></div>
+                </div>
+                
+                <div class="other-results">
+                    <h3 class="result-box-title"><span class="emoji">💡</span> Rekomendasi Lainnya</h3>
+                    <div id="otherResults"></div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="restartBtn" class="action-btn">
+                    <span class="emoji">🔄</span> Ulangi Tes
+                </button>
+                <button id="printBtn" class="action-btn">
+                    <span class="emoji">🖨️</span> Cetak Hasil
+                </button>
+                <button id="saveBtn" class="action-btn">
+                    <span class="emoji">💾</span> Simpan Hasil
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Tes Minat Bakat Jurusan | Hasil ini bersifat rekomendasi, konsultasikan dengan guru BK untuk keputusan akhir. created by @isafazill</p>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================
+        // DATA 50 PERTANYAAN LENGKAP
+        // ============================================
+        const questions = [
+            // Kelompok 1: Minat Akademik (10 soal)
+            {
+                question: "Mata pelajaran apa yang paling Anda sukai di sekolah?",
+                options: [
+                    { text: "Matematika dan IPA (Fisika, Kimia, Biologi)", category: "sains", points: 3 },
+                    { text: "Bahasa Indonesia, Inggris, dan Sastra", category: "bahasa", points: 3 },
+                    { text: "Seni Budaya, Prakarya, dan Desain", category: "seni", points: 3 },
+                    { text: "IPS (Ekonomi, Sosiologi, Geografi) dan PPKN", category: "sosial", points: 3 }
+                ]
+            },
+            {
+                question: "Bagaimana cara Anda belajar yang paling efektif?",
+                options: [
+                    { text: "Melakukan eksperimen dan praktikum langsung", category: "sains", points: 2 },
+                    { text: "Berdiskusi, presentasi, dan menulis rangkuman", category: "bahasa", points: 2 },
+                    { text: "Membuat visualisasi, mind map kreatif, dan praktek", category: "seni", points: 2 },
+                    { text: "Kerja kelompok, studi kasus, dan simulasi", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Ketika mengerjakan tugas atau proyek sekolah, Anda lebih suka:",
+                options: [
+                    { text: "Analisis data, perhitungan, dan penelitian", category: "sains", points: 2 },
+                    { text: "Menulis laporan, makalah, atau presentasi", category: "bahasa", points: 2 },
+                    { text: "Membuat desain, poster, atau media visual", category: "seni", points: 2 },
+                    { text: "Melakukan wawancara, survei, atau observasi lapangan", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Jenis buku apa yang paling menarik bagi Anda?",
+                options: [
+                    { text: "Buku sains, teknologi, atau ensiklopedia pengetahuan", category: "sains", points: 2 },
+                    { text: "Novel, kumpulan puisi, atau buku sejarah", category: "bahasa", points: 2 },
+                    { text: "Buku seni, fotografi, desain, atau kerajinan", category: "seni", points: 2 },
+                    { text: "Buku psikologi, motivasi, atau perkembangan sosial", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Apa pendapat Anda tentang ujian dan evaluasi belajar?",
+                options: [
+                    { text: "Menantang dan menyenangkan, seperti teka-teki yang harus dipecahkan", category: "sains", points: 2 },
+                    { text: "Kesempatan untuk menunjukkan pemahaman dan kemampuan berpikir kritis", category: "bahasa", points: 2 },
+                    { text: "Lebih suka penilaian praktek dan karya daripada tes tertulis", category: "seni", points: 2 },
+                    { text: "Lebih suka presentasi atau proyek kelompok daripada ujian individu", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Ketika menghadapi masalah rumit dalam belajar, Anda biasanya:",
+                options: [
+                    { text: "Mencari solusi logis, sistematis, dan berdasarkan data", category: "sains", points: 2 },
+                    { text: "Mencari referensi dari berbagai sumber dan mendiskusikannya", category: "bahasa", points: 2 },
+                    { text: "Mencari inspirasi dari karya lain dan mencoba pendekatan baru", category: "seni", points: 2 },
+                    { text: "Berdiskusi dengan teman atau guru untuk mendapatkan perspektif berbeda", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Aktivitas apa yang paling Anda nikmati saat belajar?",
+                options: [
+                    { text: "Memecahkan soal matematika yang kompleks", category: "sains", points: 2 },
+                    { text: "Membaca teks dan merangkum intisarinya", category: "bahasa", points: 2 },
+                    { text: "Membuat ilustrasi atau diagram untuk memahami konsep", category: "seni", points: 2 },
+                    { text: "Debat atau diskusi kelompok tentang topik tertentu", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Prestasi akademik apa yang paling membanggakan bagi Anda?",
+                options: [
+                    { text: "Juara olimpiade sains, matematika, atau kompetisi sejenis", category: "sains", points: 3 },
+                    { text: "Juara lomba menulis, pidato, atau debat bahasa", category: "bahasa", points: 3 },
+                    { text: "Juara lomba seni, desain, atau kreativitas", category: "seni", points: 3 },
+                    { text: "Juara lomba PPKN, karya ilmiah sosial, atau kepemimpinan", category: "sosial", points: 3 }
+                ]
+            },
+            {
+                question: "Bagaimana Anda menghadapi pelajaran baru yang belum pernah dipelajari?",
+                options: [
+                    { text: "Menganalisis konsep dasar dan prinsip-prinsipnya terlebih dahulu", category: "sains", points: 1 },
+                    { text: "Mencari referensi tambahan dan mempelajari terminologinya", category: "bahasa", points: 1 },
+                    { text: "Memvisualisasikan konsep tersebut dalam bentuk gambar atau diagram", category: "seni", points: 1 },
+                    { text: "Mendiskusikan dengan orang yang sudah memahami topik tersebut", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Apa tujuan utama belajar menurut Anda?",
+                options: [
+                    { text: "Memahami cara kerja alam semesta dan teknologi", category: "sains", points: 2 },
+                    { text: "Menguasai komunikasi efektif dan memahami budaya", category: "bahasa", points: 2 },
+                    { text: "Mengekspresikan diri secara kreatif dan apresiatif", category: "seni", points: 2 },
+                    { text: "Memahami interaksi sosial dan membangun hubungan baik", category: "sosial", points: 2 }
+                ]
+            },
+
+            // Kelompok 2: Bakat dan Keterampilan (10 soal)
+            {
+                question: "Keterampilan apa yang paling Anda kuasai?",
+                options: [
+                    { text: "Berpikir analitis, logis, dan pemecahan masalah sistematis", category: "sains", points: 3 },
+                    { text: "Komunikasi verbal, menulis, dan presentasi", category: "bahasa", points: 3 },
+                    { text: "Kreativitas, imajinasi, dan berpikir out of the box", category: "seni", points: 3 },
+                    { text: "Kepemimpinan, empati, dan memahami orang lain", category: "sosial", points: 3 }
+                ]
+            },
+            {
+                question: "Anda lebih mahir dalam hal:",
+                options: [
+                    { text: "Mengoperasikan alat teknologi, software, atau perangkat teknis", category: "sains", points: 2 },
+                    { text: "Menyusun kata-kata persuasif, argumentatif, atau deskriptif", category: "bahasa", points: 2 },
+                    { text: "Menggambar, mendesain, atau membuat kerajinan tangan", category: "seni", points: 2 },
+                    { text: "Memecahkan konflik sosial, menjadi mediator, atau konselor", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Aktivitas yang paling mudah dan menyenangkan bagi Anda:",
+                options: [
+                    { text: "Memahami rumus matematika atau prinsip ilmiah", category: "sains", points: 2 },
+                    { text: "Menulis cerita, puisi, atau artikel", category: "bahasa", points: 2 },
+                    { text: "Membuat kerajinan tangan atau dekorasi", category: "seni", points: 2 },
+                    { text: "Memimpin rapat, mengorganisir acara, atau menjadi MC", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Apa yang sering dikatakan orang tentang kelebihan Anda?",
+                options: [
+                    { text: "Pintar, logis, teliti, dan detail-oriented", category: "sains", points: 1 },
+                    { text: "Komunikatif, berwawasan luas, dan pandai berbahasa", category: "bahasa", points: 1 },
+                    { text: "Kreatif, artistik, dan memiliki selera seni yang baik", category: "seni", points: 1 },
+                    { text: "Ramah, peduli, mudah bergaul, dan memahami perasaan orang", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Ketika diminta membantu mengerjakan tugas, kemampuan apa yang bisa Anda kontribusikan?",
+                options: [
+                    { text: "Memperbaiki masalah teknis atau menganalisis data", category: "sains", points: 2 },
+                    { text: "Menulis proposal, laporan, atau menyusun presentasi", category: "bahasa", points: 2 },
+                    { text: "Mendesain poster, sampul, atau layout yang menarik", category: "seni", points: 2 },
+                    { text: "Mengkoordinasi tim, membagi tugas, atau memotivasi anggota", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Kemampuan bahasa asing Anda lebih kuat di bidang:",
+                options: [
+                    { text: "Istilah teknis, ilmiah, dan bahasa programming", category: "sains", points: 2 },
+                    { text: "Percakapan sehari-hari, sastra, dan terjemahan", category: "bahasa", points: 3 },
+                    { text: "Apresiasi seni, budaya, dan estetika", category: "seni", points: 2 },
+                    { text: "Komunikasi sosial, negosiasi, dan diplomasi", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Dalam penggunaan komputer dan teknologi, Anda paling ahli dalam:",
+                options: [
+                    { text: "Pemrograman, analisis data, dan software engineering", category: "sains", points: 3 },
+                    { text: "Penulisan, editing, dan research online", category: "bahasa", points: 2 },
+                    { text: "Desain grafis, multimedia, dan editing video/foto", category: "seni", points: 3 },
+                    { text: "Presentasi, komunikasi online, dan media sosial", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Kemampuan organisasi dan manajemen waktu Anda:",
+                options: [
+                    { text: "Sangat baik dalam mengorganisir data, jadwal, dan informasi", category: "sains", points: 2 },
+                    { text: "Baik dalam mengorganisir ide, outline, dan materi tulisan", category: "bahasa", points: 2 },
+                    { text: "Baik dalam mengorganisir karya, portofolio, dan bahan seni", category: "seni", points: 2 },
+                    { text: "Sangat baik dalam mengorganisir acara, tim, dan kegiatan sosial", category: "sosial", points: 3 }
+                ]
+            },
+            {
+                question: "Anda cepat belajar dan menguasai hal-hal baru terutama dalam bidang:",
+                options: [
+                    { text: "Konsep ilmiah, teknologi baru, dan metode penelitian", category: "sains", points: 2 },
+                    { text: "Bahasa baru, budaya asing, dan teknik komunikasi", category: "bahasa", points: 2 },
+                    { text: "Teknik seni baru, software desain, dan tren kreatif", category: "seni", points: 2 },
+                    { text: "Interaksi sosial baru, dinamika kelompok, dan hubungan interpersonal", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Bakat alami yang paling menonjol dari diri Anda:",
+                options: [
+                    { text: "Berhitung cepat, analisis data, dan berpikir logis", category: "sains", points: 3 },
+                    { text: "Berbicara di depan umum, menulis, dan berargumentasi", category: "bahasa", points: 3 },
+                    { text: "Mencipta karya seni, berimajinasi, dan berpikir visual", category: "seni", points: 3 },
+                    { text: "Memimpin, memahami orang, dan menyelesaikan masalah sosial", category: "sosial", points: 3 }
+                ]
+            },
+
+            // Kelompok 3: Aktivitas dan Hobi (10 soal)
+            {
+                question: "Aktivitas waktu luang apa yang paling Anda nikmati?",
+                options: [
+                    { text: "Membaca buku sains, teknologi, atau dokumenter", category: "sains", points: 2 },
+                    { text: "Menulis diary, cerpen, atau blog pribadi", category: "bahasa", points: 2 },
+                    { text: "Menggambar, melukis, atau crafting", category: "seni", points: 2 },
+                    { text: "Berkumpul dengan teman, keluarga, atau komunitas", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Program TV atau channel YouTube apa yang paling sering Anda tonton?",
+                options: [
+                    { text: "Discovery Channel, National Geographic, atau channel sains", category: "sains", points: 2 },
+                    { text: "Talk show, film drama, atau channel edukasi bahasa", category: "bahasa", points: 2 },
+                    { text: "Program seni, desain, DIY, atau kreativitas", category: "seni", points: 2 },
+                    { text: "Reality show sosial, talent show, atau program komunitas", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Hobi atau kegiatan rutin yang paling sering Anda lakukan?",
+                options: [
+                    { text: "Eksperimen sains sederhana atau observasi alam", category: "sains", points: 2 },
+                    { text: "Membaca novel, koran, atau majalah", category: "bahasa", points: 2 },
+                    { text: "Fotografi, videografi, atau editing visual", category: "seni", points: 2 },
+                    { text: "Volunteering, organisasi, atau kegiatan sosial", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Media sosial atau platform online apa yang paling aktif Anda gunakan?",
+                options: [
+                    { text: "Forum teknologi, programming, atau sains", category: "sains", points: 1 },
+                    { text: "Platform blogging, writing, atau book review", category: "bahasa", points: 1 },
+                    { text: "Instagram, Pinterest, atau platform visual", category: "seni", points: 1 },
+                    { text: "Facebook, komunitas online, atau group diskusi", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Jenis game atau permainan apa yang paling Anda sukai?",
+                options: [
+                    { text: "Game strategi, puzzle, atau simulator sains", category: "sains", points: 1 },
+                    { text: "Game RPG, adventure, atau yang memiliki cerita kuat", category: "bahasa", points: 1 },
+                    { text: "Game kreatif, desain, atau seni", category: "seni", points: 1 },
+                    { text: "Game sosial, multiplayer, atau teamwork", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Aktivitas outdoor apa yang paling menarik bagi Anda?",
+                options: [
+                    { text: "Observasi alam, bird watching, atau stargazing", category: "sains", points: 1 },
+                    { text: "Mengunjungi perpustakaan, museum sejarah, atau tempat bersejarah", category: "bahasa", points: 1 },
+                    { text: "Mengunjungi museum seni, galeri, atau konser", category: "seni", points: 1 },
+                    { text: "Kegiatan komunitas, bakti sosial, atau festival budaya", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Musik atau genre lagu apa yang paling sering Anda dengarkan?",
+                options: [
+                    { text: "Instrumental, klasik, atau musik ambient", category: "sains", points: 1 },
+                    { text: "Lagu dengan lirik yang dalam, bermakna, atau puitis", category: "bahasa", points: 1 },
+                    { text: "Beragam genre untuk mencari inspirasi kreatif", category: "seni", points: 1 },
+                    { text: "Musik populer, yang mudah diajak nyanyi bersama", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Kegiatan ideal di akhir pekan menurut Anda adalah:",
+                options: [
+                    { text: "Mengikuti workshop sains atau teknologi", category: "sains", points: 2 },
+                    { text: "Menulis atau membaca buku di kafe yang tenang", category: "bahasa", points: 2 },
+                    { text: "Workshop seni, kerajinan, atau kelas kreatif", category: "seni", points: 2 },
+                    { text: "Nongkrong, hangout, atau jalan-jalan ke tempat ramai", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Aplikasi favorit di smartphone Anda adalah yang berkaitan dengan:",
+                options: [
+                    { text: "Kalkulator ilmiah, coding, atau tools analisis", category: "sains", points: 1 },
+                    { text: "E-book reader, dictionary, atau language learning", category: "bahasa", points: 1 },
+                    { text: "Photo editor, drawing, atau design tools", category: "seni", points: 1 },
+                    { text: "Social media, messenger, atau communication apps", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Bagaimana Anda menghabiskan liburan panjang?",
+                options: [
+                    { text: "Mengunjungi observatorium, science center, atau planetarium", category: "sains", points: 2 },
+                    { text: "Membaca buku di perpustakaan atau tempat tenang", category: "bahasa", points: 2 },
+                    { text: "Mengunjungi galeri seni, studio, atau pertunjukan seni", category: "seni", points: 2 },
+                    { text: "Bersosialisasi, jalan-jalan ke tempat ramai, atau liburan bersama banyak orang", category: "sosial", points: 2 }
+                ]
+            },
+
+            // Kelompok 4: Cita-cita dan Masa Depan (10 soal)
+            {
+                question: "Cita-cita atau profesi impian Anda?",
+                options: [
+                    { text: "Ilmuwan, dokter, insinyur, atau programmer", category: "sains", points: 3 },
+                    { text: "Penulis, jurnalis, penerjemah, atau diplomat", category: "bahasa", points: 3 },
+                    { text: "Desainer, seniman, arsitek, atau musisi", category: "seni", points: 3 },
+                    { text: "Psikolog, guru, konselor, atau pekerja sosial", category: "sosial", points: 3 }
+                ]
+            },
+            {
+                question: "Lingkungan kerja seperti apa yang Anda inginkan?",
+                options: [
+                    { text: "Laboratorium, kantor teknis, atau ruang penelitian", category: "sains", points: 2 },
+                    { text: "Perpustakaan, kantor media, atau ruang redaksi", category: "bahasa", points: 2 },
+                    { text: "Studio kreatif, galeri seni, atau workshop", category: "seni", points: 2 },
+                    { text: "Kantor, ruang publik, atau tempat interaksi sosial", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Pencapaian karir seperti apa yang Anda harapkan?",
+                options: [
+                    { text: "Penemuan atau inovasi baru yang bermanfaat", category: "sains", points: 2 },
+                    { text: "Karya tulis yang terkenal atau mempengaruhi banyak orang", category: "bahasa", points: 2 },
+                    { text: "Karya seni yang dikenang atau dipamerkan", category: "seni", points: 2 },
+                    { text: "Perubahan sosial positif atau membantu banyak orang", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Pendidikan lanjutan apa yang paling Anda minati?",
+                options: [
+                    { text: "Sains, teknologi, kedokteran, atau engineering", category: "sains", points: 3 },
+                    { text: "Sastra, linguistik, hukum, atau komunikasi", category: "bahasa", points: 3 },
+                    { text: "Seni, desain, arsitektur, atau film", category: "seni", points: 3 },
+                    { text: "Sosial, psikologi, pendidikan, atau manajemen", category: "sosial", points: 3 }
+                ]
+            },
+            {
+                question: "Nilai apa yang paling penting dalam dunia kerja menurut Anda?",
+                options: [
+                    { text: "Presisi, akurasi, dan keahlian teknis", category: "sains", points: 2 },
+                    { text: "Ekspresi, komunikasi, dan pertukaran ide", category: "bahasa", points: 2 },
+                    { text: "Kreativitas, keindahan, dan orisinalitas", category: "seni", points: 2 },
+                    { text: "Kolaborasi, empati, dan hubungan interpersonal", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Manakah yang lebih penting dalam memilih karir?",
+                options: [
+                    { text: "Keduanya, tapi skill teknis dan prospek masa depan adalah prioritas", category: "sains", points: 2 },
+                    { text: "Passion untuk berekspresi dan berkomunikasi", category: "bahasa", points: 2 },
+                    { text: "Passion untuk berkarya dan menciptakan", category: "seni", points: 2 },
+                    { text: "Keduanya, dengan tetap memperhatikan nilai-nilai sosial", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Peran apa yang ingin Anda ambil dalam sebuah tim kerja nanti?",
+                options: [
+                    { text: "Ahli teknis, analis data, atau problem solver", category: "sains", points: 2 },
+                    { text: "Komunikator, penulis, atau hubungan masyarakat", category: "bahasa", points: 2 },
+                    { text: "Kreator, desainer, atau inovator", category: "seni", points: 2 },
+                    { text: "Pemimpin, koordinator, atau fasilitator", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Impian terbesar Anda untuk masa depan adalah:",
+                options: [
+                    { text: "Menciptakan teknologi yang bermanfaat bagi banyak orang", category: "sains", points: 2 },
+                    { text: "Mempengaruhi orang lain melalui kata-kata dan tulisan", category: "bahasa", points: 2 },
+                    { text: "Menciptakan keindahan yang menginspirasi dunia", category: "seni", points: 2 },
+                    { text: "Membantu banyak orang dan menciptakan perubahan sosial", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Siapa idola profesional yang paling menginspirasi Anda?",
+                options: [
+                    { text: "Ilmuwan seperti Albert Einstein atau Marie Curie", category: "sains", points: 1 },
+                    { text: "Penulis seperti Pramoedya Ananta Toer atau JK Rowling", category: "bahasa", points: 1 },
+                    { text: "Seniman seperti Affandi atau I Nyoman Nuarta", category: "seni", points: 1 },
+                    { text: "Aktivis seperti RA Kartini atau Mahatma Gandhi", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Kontribusi apa yang ingin Anda berikan untuk masyarakat?",
+                options: [
+                    { text: "Inovasi teknologi yang memecahkan masalah praktis", category: "sains", points: 2 },
+                    { text: "Edukasi dan penyadaran melalui tulisan dan media", category: "bahasa", points: 2 },
+                    { text: "Karya seni yang mengangkat budaya dan nilai kemanusiaan", category: "seni", points: 2 },
+                    { text: "Perubahan sosial langsung dan pemberdayaan masyarakat", category: "sosial", points: 2 }
+                ]
+            },
+
+            // Kelompok 5: Kepribadian dan Gaya Hidup (10 soal)
+            {
+                question: "Kepribadian Anda lebih cenderung ke arah:",
+                options: [
+                    { text: "Analitis, sistematis, dan terstruktur", category: "sains", points: 3 },
+                    { text: "Ekspresif, komunikatif, dan verbal", category: "bahasa", points: 3 },
+                    { text: "Kreatif, intuitif, dan imajinatif", category: "seni", points: 3 },
+                    { text: "Sosial, empatik, dan relational", category: "sosial", points: 3 }
+                ]
+            },
+            {
+                question: "Cara Anda mengambil keputusan penting biasanya:",
+                options: [
+                    { text: "Berdasarkan data, fakta, dan analisis logis", category: "sains", points: 2 },
+                    { text: "Melalui diskusi, pertimbangan kata, dan dialog", category: "bahasa", points: 2 },
+                    { text: "Mengikuti intuisi, perasaan, dan inspirasi", category: "seni", points: 2 },
+                    { text: "Mempertimbangkan dampak pada orang lain dan hubungan sosial", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Ketika menghadapi stres atau tekanan, Anda cenderung:",
+                options: [
+                    { text: "Menganalisis penyebab dan mencari solusi praktis", category: "sains", points: 1 },
+                    { text: "Mencurahkan dalam tulisan atau berbicara dengan orang terpercaya", category: "bahasa", points: 1 },
+                    { text: "Mengekspresikan melalui seni, musik, atau kreativitas", category: "seni", points: 1 },
+                    { text: "Curhat dengan teman atau mencari dukungan sosial", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Gaya komunikasi Anda lebih condong ke:",
+                options: [
+                    { text: "Langsung, logis, dan to the point", category: "sains", points: 1 },
+                    { text: "Detail, deskriptif, dan penuh penjelasan", category: "bahasa", points: 1 },
+                    { text: "Metafora, simbolik, dan penuh imajinasi", category: "seni", points: 1 },
+                    { text: "Empatik, persuasif, dan memperhatikan perasaan lawan bicara", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Pakaian seperti apa yang biasanya Anda pilih?",
+                options: [
+                    { text: "Praktis, fungsional, dan nyaman", category: "sains", points: 1 },
+                    { text: "Rapi, formal, dan sesuai situasi", category: "bahasa", points: 1 },
+                    { text: "Unik, ekspresif, dan mencerminkan kepribadian", category: "seni", points: 1 },
+                    { text: "Trendy, sosial, dan mengikuti perkembangan", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Bagaimana cara Anda berinteraksi di media sosial?",
+                options: [
+                    { text: "Berbagi informasi fakta, data, atau pengetahuan", category: "sains", points: 1 },
+                    { text: "Berbagi opini, tulisan, atau artikel menarik", category: "bahasa", points: 1 },
+                    { text: "Berbagi karya visual, foto, atau desain", category: "seni", points: 1 },
+                    { text: "Banyak interaksi dengan orang, komentar, dan diskusi", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Ketika berdebat atau berbeda pendapat, Anda biasanya:",
+                options: [
+                    { text: "Menggunakan logika, data, dan bukti yang kuat", category: "sains", points: 2 },
+                    { text: "Menggunakan retorika yang baik dan argumentasi terstruktur", category: "bahasa", points: 2 },
+                    { text: "Melihat dari berbagai perspektif dan mencari solusi kreatif", category: "seni", points: 2 },
+                    { text: "Mencari kesepakatan bersama dan menjaga hubungan baik", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Dalam kelompok atau organisasi, Anda biasanya berperan sebagai:",
+                options: [
+                    { text: "Problem solver teknis atau ahli di bidang tertentu", category: "sains", points: 2 },
+                    { text: "Juru bicara, notulen, atau penulis proposal", category: "bahasa", points: 2 },
+                    { text: "Pemberi ide kreatif, desainer, atau inovator", category: "seni", points: 2 },
+                    { text: "Koordinator, mediator, atau pemimpin kelompok", category: "sosial", points: 2 }
+                ]
+            },
+            {
+                question: "Bagaimana Anda menghadapi perbedaan pendapat atau pandangan?",
+                options: [
+                    { text: "Mencari kebenaran ilmiah atau fakta yang objektif", category: "sains", points: 1 },
+                    { text: "Mendiskusikan untuk saling memahami dan belajar", category: "bahasa", points: 1 },
+                    { text: "Mengapresiasi perbedaan sebagai sumber kreativitas", category: "seni", points: 1 },
+                    { text: "Mencari titik temu dan menjaga harmoni sosial", category: "sosial", points: 1 }
+                ]
+            },
+            {
+                question: "Nilai hidup apa yang paling penting bagi Anda?",
+                options: [
+                    { text: "Kebenaran, logika, dan pengetahuan", category: "sains", points: 2 },
+                    { text: "Kebebasan berekspresi, komunikasi, dan pemahaman", category: "bahasa", points: 2 },
+                    { text: "Keindahan, kreativitas, dan imajinasi", category: "seni", points: 2 },
+                    { text: "Kemanusiaan, keadilan, dan hubungan sosial", category: "sosial", points: 2 }
+                ]
+            }
+        ];
+
+        // ============================================
+        // DATA JURUSAN LENGKAP
+        // ============================================
+        const jurusan = {
+            sains: [
+                { 
+                    name: "IPA (Ilmu Pengetahuan Alam) - SMA", 
+                    desc: "Jurusan untuk siswa yang tertarik dengan matematika, fisika, kimia, dan biologi. Cocok untuk yang ingin melanjutkan ke bidang kedokteran, teknik, farmasi, atau penelitian ilmiah.",
+                    prospek: "Dokter, insinyur, farmasis, peneliti, ahli teknologi"
+                },
+                { 
+                    name: "Teknik Komputer dan Jaringan (TKJ) - SMK", 
+                    desc: "Spesialisasi dalam instalasi, maintenance, dan troubleshooting jaringan komputer. Mempelajari hardware, software, server, dan keamanan jaringan.",
+                    prospek: "Network administrator, IT support, sistem administrator, teknisi komputer"
+                },
+                { 
+                    name: "Rekayasa Perangkat Lunak (RPL) - SMK", 
+                    desc: "Fokus pada pengembangan software, aplikasi, dan sistem informasi. Mempelajari programming, database, UI/UX design, dan software engineering.",
+                    prospek: "Programmer, software developer, web developer, mobile app developer"
+                },
+                { 
+                    name: "Farmasi - SMK", 
+                    desc: "Mempelajari obat-obatan, komposisi kimia, efek terapi, dan cara pembuatannya. Cocok untuk yang teliti dan tertarik dengan kesehatan.",
+                    prospek: "Asisten apoteker, analis laboratorium farmasi, quality control"
+                },
+                { 
+                    name: "Analisis Kimia - SMK", 
+                    desc: "Spesialisasi dalam analisis zat kimia di laboratorium. Mempelajari instrumentasi analisis, quality control, dan penelitian kimia.",
+                    prospek: "Analis laboratorium, quality control, peneliti kimia, teknisi lab"
+                },
+                { 
+                    name: "Teknik Kendaraan Ringan (TKR) - SMK", 
+                    desc: "Fokus pada perawatan, perbaikan, dan modifikasi kendaraan bermotor. Mempelajari mesin, sistem elektrik, dan mekanika otomotif.",
+                    prospek: "Mekanik otomotif, teknisi bengkel, konsultan otomotif"
+                },
+                { 
+                    name: "Teknik Elektronika - SMK", 
+                    desc: "Mempelajari perangkat elektronik, rangkaian listrik, dan sistem kontrol. Cocok untuk yang suka utak-atik alat elektronik.",
+                    prospek: "Teknisi elektronik, maintenance engineering, quality control"
+                }
+            ],
+            bahasa: [
+                { 
+                    name: "IPS (Ilmu Pengetahuan Sosial) - SMA", 
+                    desc: "Jurusan yang fokus pada ekonomi, sosiologi, geografi, dan sejarah. Cocok untuk analisis sosial, kebijakan publik, dan humaniora.",
+                    prospek: "Ekonom, sosiolog, ahli geografi, peneliti sosial"
+                },
+                { 
+                    name: "Bahasa dan Budaya - SMA", 
+                    desc: "Fokus pada sastra, bahasa asing, linguistik, dan antropologi. Ideal untuk yang tertarik dengan komunikasi lintas budaya.",
+                    prospek: "Penerjemah, diplomat, tour guide, content writer"
+                },
+                { 
+                    name: "Perhotelan (Hospitality) - SMK", 
+                    desc: "Mempelajari manajemen hotel, pelayanan tamu, housekeeping, dan event planning. Cocok untuk yang ramah dan terorganisir.",
+                    prospek: "Hotel staff, event organizer, tour leader, front office"
+                },
+                { 
+                    name: "Tata Boga (Culinary) - SMK", 
+                    desc: "Spesialisasi dalam seni memasak, pengolahan makanan, dan penyajian kuliner. Mempelajari teknik memasak dan manajemen dapur.",
+                    prospek: "Koki, baker, food stylist, wirausaha kuliner"
+                },
+                { 
+                    name: "Usaha Perjalanan Wisata - SMK", 
+                    desc: "Fokus pada industri pariwisata, pemanduan wisata, dan manajemen travel. Mempelajari destinasi wisata dan pelayanan tour.",
+                    prospek: "Tour guide, travel agent, tourism officer, event planner"
+                },
+                { 
+                    name: "Perpustakaan dan Informasi - SMK", 
+                    desc: "Mempelajari pengelolaan informasi, katalogisasi, dan sistem arsip. Cocok untuk yang suka membaca dan terorganisir.",
+                    prospek: "Pustakawan, arsiparis, information officer, data manager"
+                }
+            ],
+            seni: [
+                { 
+                    name: "Seni Budaya - SMA", 
+                    desc: "Jurusan yang fokus pada seni rupa, musik, tari, dan teater. Mengembangkan kreativitas dan apresiasi seni.",
+                    prospek: "Seniman, musisi, koreografer, aktor, desainer"
+                },
+                { 
+                    name: "Desain Komunikasi Visual (DKV) - SMK", 
+                    desc: "Mempelajari desain grafis, ilustrasi, tipografi, dan multimedia. Cocok untuk yang kreatif dan suka visual.",
+                    prospek: "Graphic designer, illustrator, animator, multimedia designer"
+                },
+                { 
+                    name: "Animasi - SMK", 
+                    desc: "Spesialisasi dalam pembuatan animasi 2D/3D, motion graphic, dan film animasi. Mempelajari storytelling dan teknik animasi.",
+                    prospek: "Animator, storyboard artist, motion graphic designer, game artist"
+                },
+                { 
+                    name: "Tata Busana (Fashion Design) - SMK", 
+                    desc: "Fokus pada desain busana, pola, tekstil, dan produksi fashion. Mempelajari tren mode dan teknik menjahit.",
+                    prospek: "Fashion designer, tailor, fashion stylist, textile designer"
+                },
+                { 
+                    name: "Seni Musik - SMK", 
+                    desc: "Mempelajari teori musik, komposisi, alat musik, dan produksi audio. Mengembangkan bakat musik secara profesional.",
+                    prospek: "Musisi, composer, sound engineer, music teacher"
+                },
+                { 
+                    name: "Seni Tari - SMK", 
+                    desc: "Spesialisasi dalam tari tradisional dan kontemporer. Mempelajari koreografi, gerak, dan pertunjukan tari.",
+                    prospek: "Penari, koreografer, instruktur tari, performer"
+                },
+                { 
+                    name: "Seni Rupa - SMK", 
+                    desc: "Fokus pada seni lukis, patung, keramik, dan seni instalasi. Mengembangkan ekspresi artistik dan keterampilan seni.",
+                    prospek: "Pelukis, pematung, seniman keramik, art director"
+                }
+            ],
+            sosial: [
+                { 
+                    name: "IPS (Ilmu Pengetahuan Sosial) - SMA", 
+                    desc: "Jurusan yang fokus pada ekonomi, sosiologi, geografi, dan sejarah. Cocok untuk analisis sosial, kebijakan publik, dan humaniora.",
+                    prospek: "Ekonom, sosiolog, ahli geografi, peneliti sosial"
+                },
+                { 
+                    name: "Akuntansi - SMK", 
+                    desc: "Mempelajari pencatatan keuangan, akuntansi, perpajakan, dan auditing. Cocok untuk yang teliti dan suka angka.",
+                    prospek: "Akuntan, auditor, financial analyst, tax consultant"
+                },
+                { 
+                    name: "Administrasi Perkantoran - SMK", 
+                    desc: "Spesialisasi dalam kesekretariatan, administrasi, dan manajemen perkantoran. Mempelajari komunikasi bisnis dan organisasi.",
+                    prospek: "Sekretaris, administrative staff, office manager, personal assistant"
+                },
+                { 
+                    name: "Pemasaran (Marketing) - SMK", 
+                    desc: "Fokus pada penjualan, promosi, riset pasar, dan strategi marketing. Cocok untuk yang persuasif dan komunikatif.",
+                    prospek: "Marketing staff, sales executive, digital marketer, brand manager"
+                },
+                { 
+                    name: "Keperawatan (Nursing) - SMK", 
+                    desc: "Mempelajari perawatan pasien, ilmu keperawatan, dan prosedur medis dasar. Cocok untuk yang empatik dan teliti.",
+                    prospek: "Perawat, caregiver, asisten dokter, kesehatan masyarakat"
+                },
+                { 
+                    name: "Tata Kecantikan (Beauty Care) - SMK", 
+                    desc: "Spesialisasi dalam perawatan tubuh, kecantikan, dan salon. Mempelajari skin care, makeup, dan hair styling.",
+                    prospek: "Beauty therapist, makeup artist, hairstylist, salon owner"
+                },
+                { 
+                    name: "Perbankan - SMK", 
+                    desc: "Mempelajari sistem perbankan, keuangan, investasi, dan layanan finansial. Cocok untuk yang teliti dan suka finansial.",
+                    prospek: "Bank teller, customer service bank, financial advisor, loan officer"
+                }
+            ]
+        };
+
+        // ============================================
+        // KONFIGURASI APLIKASI
+        // ============================================
+        const categoryNames = {
+            sains: "SAINS & TEKNOLOGI",
+            bahasa: "BAHASA & HUMANIORA",
+            seni: "SENI & KREATIVITAS",
+            sosial: "SOSIAL & ADMINISTRASI"
+        };
+
+        const categoryColors = {
+            sains: "#4a6fa5",
+            bahasa: "#2ecc71",
+            seni: "#e67e22",
+            sosial: "#9b59b6"
+        };
+
+        const categoryEmojis = {
+            sains: "🔬",
+            bahasa: "📚",
+            seni: "🎨",
+            sosial: "🤝"
+        };
+
+        // ============================================
+        // STATE APLIKASI
+        // ============================================
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let scores = {
+            sains: 0,
+            bahasa: 0,
+            seni: 0,
+            sosial: 0
+        };
+
+        // ============================================
+        // ELEMEN DOM
+        // ============================================
+        const quizArea = document.getElementById('quizArea');
+        const resultArea = document.getElementById('resultArea');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const questionNum = document.getElementById('questionNum');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const topResult = document.getElementById('topResult');
+        const otherResults = document.getElementById('otherResults');
+        const scoreSummary = document.getElementById('scoreSummary');
+        const restartBtn = document.getElementById('restartBtn');
+        const printBtn = document.getElementById('printBtn');
+        const saveBtn = document.getElementById('saveBtn');
+
+        // ============================================
+        // FUNGSI UTAMA
+        // ============================================
+
+        // Fungsi untuk menampilkan pertanyaan
+        function displayQuestion() {
+            const question = questions[currentQuestion];
+            
+            let optionsHTML = '';
+            question.options.forEach((option, index) => {
+                const letter = String.fromCharCode(65 + index);
+                const isSelected = userAnswers[currentQuestion] === index;
+                
+                optionsHTML += `
+                    <div class="option ${isSelected ? 'selected' : ''}" data-index="${index}">
+                        <div class="option-letter">${letter}</div>
+                        <div>${option.text}</div>
+                    </div>
+                `;
+            });
+            
+            quizArea.innerHTML = `
+                <div class="question-box">
+                    <div class="question-number">
+                        <span class="emoji">📝</span> Pertanyaan ${currentQuestion + 1} dari 50
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">${optionsHTML}</div>
+                </div>
+            `;
+            
+            // Tambahkan event listener ke setiap opsi
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const selectedIndex = parseInt(this.getAttribute('data-index'));
+                    userAnswers[currentQuestion] = selectedIndex;
+                    
+                    // Update tampilan opsi
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    
+                    // Aktifkan tombol selanjutnya
+                    nextBtn.disabled = false;
+                });
+            });
+            
+            // Update progress
+            updateProgress();
+            
+            // Update tombol navigasi
+            updateNavigationButtons();
+        }
+
+        // Fungsi update progress bar
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+            questionNum.textContent = `Pertanyaan ${currentQuestion + 1} dari 50`;
+        }
+
+        // Fungsi update tombol navigasi
+        function updateNavigationButtons() {
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.innerHTML = 'Lihat Hasil <span class="emoji">🏆</span>';
+            } else {
+                nextBtn.innerHTML = 'Selanjutnya <span class="emoji">▶</span>';
+            }
+            
+            // Nonaktifkan next jika belum memilih jawaban
+            nextBtn.disabled = userAnswers[currentQuestion] === null;
+        }
+
+        // Fungsi menghitung skor
+        function calculateScores() {
+            // Reset skor
+            scores = { sains: 0, bahasa: 0, seni: 0, sosial: 0 };
+            
+            // Hitung skor dari jawaban
+            userAnswers.forEach((answerIndex, questionIndex) => {
+                if (answerIndex !== null) {
+                    const selectedOption = questions[questionIndex].options[answerIndex];
+                    scores[selectedOption.category] += selectedOption.points;
+                }
+            });
+            
+            return scores;
+        }
+
+        // Fungsi menampilkan ringkasan skor
+        function displayScoreSummary() {
+            const scores = calculateScores();
+            const maxScore = Math.max(...Object.values(scores));
+            
+            let summaryHTML = '';
+            Object.keys(scores).forEach(category => {
+                const score = scores[category];
+                const percentage = maxScore > 0 ? (score / maxScore) * 100 : 0;
+                const color = categoryColors[category];
+                const emoji = categoryEmojis[category];
+                
+                summaryHTML += `
+                    <div class="score-card">
+                        <div class="score-category">${emoji} ${categoryNames[category]}</div>
+                        <div class="score-value">${score}</div>
+                        <div style="margin-top: 10px; height: 8px; background: #eee; border-radius: 4px;">
+                            <div style="height: 100%; width: ${percentage}%; background: ${color}; border-radius: 4px;"></div>
+                        </div>
+                        <div style="margin-top: 5px; font-size: 0.9rem; color: #666;">${Math.round(percentage)}% kecocokan</div>
+                    </div>
+                `;
+            });
+            
+            scoreSummary.innerHTML = summaryHTML;
+        }
+
+        // Fungsi menampilkan hasil
+        function displayResults() {
+            const scores = calculateScores();
+            
+            // Urutkan kategori berdasarkan skor
+            const sortedCategories = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+            const topCategory = sortedCategories[0];
+            const topCategoryScore = scores[topCategory];
+            
+            // Tampilkan ringkasan skor
+            displayScoreSummary();
+            
+            // Tampilkan jurusan teratas
+            let topHTML = '';
+            jurusan[topCategory].forEach((j, index) => {
+                topHTML += `
+                    <div class="jurusan-item">
+                        <div class="jurusan-name">${index + 1}. ${j.name}</div>
+                        <div class="jurusan-desc">${j.desc}</div>
+                        <div style="margin-top: 8px; font-size: 0.9rem; color: #4a6fa5;">
+                            <strong>Prospek Karir:</strong> ${j.prospek}
+                        </div>
+                    </div>
+                `;
+            });
+            topResult.innerHTML = topHTML;
+            
+            // Tampilkan rekomendasi lainnya (2 terbaik berikutnya)
+            let otherHTML = '';
+            for (let i = 1; i < Math.min(3, sortedCategories.length); i++) {
+                const category = sortedCategories[i];
+                const categoryScore = scores[category];
+                const emoji = categoryEmojis[category];
+                
+                otherHTML += `
+                    <div style="margin-bottom: 25px;">
+                        <h4 style="color: ${categoryColors[category]}; margin-bottom: 15px;">
+                            ${emoji} ${categoryNames[category]} (${categoryScore} poin)
+                        </h4>
+                `;
+                
+                jurusan[category].slice(0, 3).forEach((j, index) => {
+                    otherHTML += `
+                        <div class="jurusan-item" style="margin-left: 10px; margin-bottom: 10px;">
+                            <div class="jurusan-name">${j.name}</div>
+                            <div class="jurusan-desc">${j.desc}</div>
+                        </div>
+                    `;
+                });
+                
+                otherHTML += `</div>`;
+            }
+            otherResults.innerHTML = otherHTML;
+            
+            // Tampilkan hasil dan sembunyikan kuis
+            quizArea.style.display = 'none';
+            document.querySelector('.nav-buttons').style.display = 'none';
+            document.querySelector('.progress-container').style.display = 'none';
+            resultArea.style.display = 'block';
+            
+            // Scroll ke atas
+            window.scrollTo(0, 0);
+        }
+
+        // Fungsi restart tes
+        function restartTest() {
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            scores = { sains: 0, bahasa: 0, seni: 0, sosial: 0 };
+            
+            // Reset tampilan
+            quizArea.style.display = 'block';
+            document.querySelector('.nav-buttons').style.display = 'flex';
+            document.querySelector('.progress-container').style.display = 'block';
+            resultArea.style.display = 'none';
+            
+            displayQuestion();
+            
+            // Scroll ke atas
+            window.scrollTo(0, 0);
+        }
+
+        // Fungsi cetak hasil
+        function printResults() {
+            const scores = calculateScores();
+            const sortedCategories = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+            const topCategory = sortedCategories[0];
+            
+            let printText = "========================================\n";
+            printText += "       HASIL TES MINAT BAKAT JURUSAN      \n";
+            printText += "========================================\n\n";
+            printText += `Tanggal: ${new Date().toLocaleDateString('id-ID')}\n`;
+            printText += `Waktu: ${new Date().toLocaleTimeString('id-ID')}\n\n`;
+            
+            printText += "SKOR KATEGORI:\n";
+            printText += "----------------------------------------\n";
+            sortedCategories.forEach(category => {
+                printText += `${categoryNames[category]}: ${scores[category]} poin\n`;
+            });
+            printText += "\n";
+            
+            printText += "REKOMENDASI JURUSAN TERBAIK:\n";
+            printText += "----------------------------------------\n";
+            printText += `Kategori: ${categoryNames[topCategory]}\n\n`;
+            
+            jurusan[topCategory].forEach((j, index) => {
+                printText += `${index + 1}. ${j.name}\n`;
+                printText += `   ${j.desc}\n`;
+                printText += `   Prospek: ${j.prospek}\n\n`;
+            });
+            
+            printText += "\nREKOMENDASI LAINNYA:\n";
+            printText += "----------------------------------------\n";
+            for (let i = 1; i < Math.min(3, sortedCategories.length); i++) {
+                const category = sortedCategories[i];
+                printText += `\n${categoryNames[category]} (${scores[category]} poin):\n`;
+                
+                jurusan[category].slice(0, 3).forEach((j, index) => {
+                    printText += `  ${index + 1}. ${j.name}\n`;
+                });
+            }
+            
+            printText += "\n========================================\n";
+            printText += "CATATAN:\n";
+            printText += "Hasil ini bersifat rekomendasi berdasarkan jawaban Anda.\n";
+            printText += "Disarankan untuk berkonsultasi dengan guru BK atau\n";
+            printText += "orang tua sebelum mengambil keputusan akhir.\n";
+            printText += "========================================\n";
+            
+            // Buat window untuk cetak
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write('<pre style="font-family: Arial, sans-serif; padding: 20px;">' + printText + '</pre>');
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Fungsi simpan hasil
+        function saveResults() {
+            const scores = calculateScores();
+            const sortedCategories = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+            const topCategory = sortedCategories[0];
+            
+            let saveText = "HASIL TES MINAT BAKAT JURUSAN\n";
+            saveText += "===============================\n\n";
+            saveText += `Tanggal: ${new Date().toLocaleDateString('id-ID')}\n`;
+            saveText += `Waktu: ${new Date().toLocaleTimeString('id-ID')}\n\n`;
+            
+            saveText += "SKOR KATEGORI:\n";
+            sortedCategories.forEach(category => {
+                saveText += `${categoryNames[category]}: ${scores[category]} poin\n`;
+            });
+            saveText += "\n";
+            
+            saveText += "REKOMENDASI JURUSAN TERBAIK:\n";
+            saveText += `Kategori: ${categoryNames[topCategory]}\n\n`;
+            
+            jurusan[topCategory].forEach((j, index) => {
+                saveText += `${index + 1}. ${j.name}\n`;
+                saveText += `   ${j.desc}\n`;
+                saveText += `   Prospek: ${j.prospek}\n\n`;
+            });
+            
+            // Buat blob dan simpan sebagai file
+            const blob = new Blob([saveText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const timestamp = new Date().getTime();
+            a.href = url;
+            a.download = `hasil-tes-minat-bakat-${timestamp}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // Tampilkan notifikasi
+            alert("✅ Hasil tes telah disimpan sebagai file teks!");
+        }
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+                window.scrollTo(0, 0);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion < questions.length - 1) {
+                // Validasi: pastikan sudah memilih jawaban
+                if (userAnswers[currentQuestion] === null) {
+                    alert("⚠️ Silakan pilih jawaban terlebih dahulu sebelum melanjutkan!");
+                    return;
+                }
+                
+                currentQuestion++;
+                displayQuestion();
+                window.scrollTo(0, 0);
+            } else {
+                // Di pertanyaan terakhir, tampilkan hasil
+                if (userAnswers[currentQuestion] === null) {
+                    alert("⚠️ Silakan pilih jawaban untuk pertanyaan terakhir!");
+                    return;
+                }
+                
+                // Validasi: pastikan semua pertanyaan terjawab
+                const unanswered = userAnswers.filter(answer => answer === null).length;
+                if (unanswered > 0) {
+                    const confirmProceed = confirm(`Masih ada ${unanswered} pertanyaan yang belum terjawab. Apakah Anda yakin ingin melihat hasil?`);
+                    if (!confirmProceed) {
+                        return;
+                    }
+                }
+                
+                displayResults();
+            }
+        });
+
+        restartBtn.addEventListener('click', restartTest);
+        printBtn.addEventListener('click', printResults);
+        saveBtn.addEventListener('click', saveResults);
+
+        // ============================================
+        // INISIALISASI APLIKASI
+        // ============================================
+        function initApp() {
+            displayQuestion();
+            
+            // Tambahkan keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key >= '1' && e.key <= '4' && currentQuestion < questions.length) {
+                    const index = parseInt(e.key) - 1;
+                    if (index < questions[currentQuestion].options.length) {
+                        userAnswers[currentQuestion] = index;
+                        displayQuestion();
+                    }
+                }
+                
+                // Navigasi dengan panah
+                if (e.key === 'ArrowLeft' && currentQuestion > 0) {
+                    currentQuestion--;
+                    displayQuestion();
+                    window.scrollTo(0, 0);
+                }
+                
+                if (e.key === 'ArrowRight' && currentQuestion < questions.length - 1) {
+                    if (userAnswers[currentQuestion] !== null) {
+                        currentQuestion++;
+                        displayQuestion();
+                        window.scrollTo(0, 0);
+                    }
+                }
+                
+                // Enter untuk next/submit
+                if (e.key === 'Enter') {
+                    if (currentQuestion < questions.length - 1) {
+                        if (userAnswers[currentQuestion] !== null) {
+                            currentQuestion++;
+                            displayQuestion();
+                            window.scrollTo(0, 0);
+                        }
+                    } else {
+                        if (userAnswers[currentQuestion] !== null) {
+                            displayResults();
+                        }
+                    }
+                }
+            });
+        }
+
+        // Mulai aplikasi
+        initApp();
+    </script>
+</body>
+</html>
